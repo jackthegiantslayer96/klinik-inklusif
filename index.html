@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik Inklusi — Aktiviti Peserta</title>
+<style>
+  :root{
+    --ink:#10221f; --teal:#0e4d45; --mint:#dff1ec; --coral:#e2603f; --sand:#f6f1e7; --grey:#5b6b68;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--sand);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  header{background:var(--teal);color:#fff;padding:28px 20px 22px}
+  header .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+  header h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:8px 0 6px}
+  header p{margin:0;color:var(--mint);font-size:15px}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .tabs{display:flex;gap:8px;margin:16px 0 22px;flex-wrap:wrap}
+  .tabs a{flex:1 1 140px;text-align:center;text-decoration:none;background:#fff;color:var(--teal);
+          border:1px solid #d8e3df;border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600}
+  .tabs a.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  section.card{background:#fff;border:1px solid #e2ded3;border-radius:16px;padding:22px;margin-bottom:18px;
+               box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .num{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:700}
+  h2{font-family:Georgia,serif;font-size:24px;margin:6px 0 4px}
+  .meta{font-size:13px;color:var(--grey);margin-bottom:12px}
+  .task{font-size:16px;margin:0 0 14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--teal);
+         background:var(--teal);color:#fff;padding:10px 16px}
+  button.ghost{background:#fff;color:var(--teal)}
+  .timer{font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;color:var(--teal);
+         background:var(--mint);border-radius:10px;padding:6px 14px;min-width:104px;text-align:center}
+  .q{margin:16px 0 4px;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid #d9d3c6;
+       border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;font:inherit}
+  .opt:hover{border-color:var(--teal)}
+  .opt.good{background:#e6f6ee;border-color:#2f8f5b}
+  .opt.bad{background:#fdeae4;border-color:var(--coral)}
+  .note{font-size:13px;color:var(--grey);margin-top:8px}
+  textarea{width:100%;min-height:88px;border:1px solid #d9d3c6;border-radius:10px;padding:10px;font:inherit;background:#fffdf8}
+  footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--grey)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">Penataran PKUK7043 · Klinik Inklusi</div>
+  <h1>Aktiviti peserta</h1>
+  <p>Pilih aktiviti pada slaid. Setiap satu ada timer, tugasan dan semakan pantas.</p>
+</header>
+<main>
+  <div class="tabs">
+    <a href="#slot1" id="tab1">Slot 1 — Diagnosis</a>
+    <a href="#slot2" id="tab2">Slot 2 — Preskripsi</a>
+  </div>
+  <div id="slot1"></div>
+  <div id="slot2"></div>
+</main>
+<footer>Halaman ini hanya untuk latihan dalaman. Tiada data peribadi dikumpul — jawapan disimpan dalam telefon anda sahaja.</footer>
+
+<script>
+const DATA = {
+  slot1: [
+    {id:"s1a1", n:"Aktiviti 1", title:"Triage empat kes", min:10,
+     task:"Letakkan setiap kad kes pada kontinum: segregasi, integrasi, inklusif separa, atau inklusif penuh.",
+     quiz:[
+       {q:"Kelas PPKI di sekolah arus perdana, bergabung hanya untuk PJ — kategori apa?",
+        o:["Segregasi","Integrasi","Inklusif penuh"], a:1,
+        why:"Kelas khas dalam sekolah biasa dengan percampuran terpilih ialah integrasi."},
+       {q:"Murid pekak belajar di SKPK berasingan sepenuhnya — kategori apa?",
+        o:["Segregasi","Inklusif separa","Inklusif penuh"], a:0,
+        why:"SPK ialah segregasi kerana tiada percampuran akademik dengan arus perdana."}
+     ]},
+    {id:"s1a2", n:"Aktiviti 2", title:"Audit dasar", min:12,
+     task:"Pilih satu akta. Senaraikan dua kewajipan amalan di bilik darjah dan satu jurang yang masih berlaku.",
+     quiz:[
+       {q:"Akta OKU 2008 mewajibkan apa di sekolah?",
+        o:["Akomodasi munasabah dan larangan diskriminasi","Pendidikan hanya di sekolah khas","Penamatan pendaftaran"], a:0,
+        why:"Akta OKU 2008 melarang diskriminasi dan menuntut akomodasi munasabah."}
+     ]},
+    {id:"s1a3", n:"Aktiviti 3", title:"Peta ekologi satu kes", min:8,
+     task:"Lukis tiga bulatan: kelas, keluarga, dasar. Letak satu halangan dan satu sokongan pada setiap bulatan.",
+     quiz:[
+       {q:"Dalam model Bronfenbrenner, dasar negara terletak di lapisan mana?",
+        o:["Mikrosistem","Eksosistem","Makrosistem"], a:2,
+        why:"Nilai dan dasar budaya yang menyeluruh berada pada makrosistem."}
+     ]},
+    {id:"s1a4", n:"Aktiviti 4", title:"Debat: Malaysia sudah inklusif?", min:15,
+     task:"Puak A: ya, dari segi dasar. Puak B: tidak, dari segi amalan. Tiga minit hujah, satu minit balas.",
+     quiz:[
+       {q:"Pernyataan paling tepat tentang jurang inklusi di Malaysia?",
+        o:["Dasar sudah ada, amalan belum sekata","Tiada langsung dasar inklusif","Semua sekolah sudah inklusif penuh"], a:0,
+        why:"Kerangka perundangan wujud; jurang utama ialah pelaksanaan dan sokongan."}
+     ]}
+  ],
+  slot2: [
+    {id:"s2a1", n:"Aktiviti 1", title:"Preskripsi tiga adaptasi", min:12,
+     task:"Pilih satu kes. Tulis tiga preskripsi: kandungan, proses, produk. Setiap satu mesti kekalkan matlamat asal.",
+     quiz:[
+       {q:"Adaptasi yang mengekalkan matlamat tetapi menukar cara ialah…",
+        o:["Modifikasi","Adaptasi","Segregasi"], a:1,
+        why:"Adaptasi mengekalkan matlamat; modifikasi mengubah matlamat."}
+     ]},
+    {id:"s2a2", n:"Aktiviti 2", title:"Analisis ABC satu insiden", min:10,
+     task:"Tulis A (sebelum), B (tingkah laku), C (selepas). Cadangkan satu perubahan pada A.",
+     quiz:[
+       {q:"Perubahan paling berkesan jangka panjang biasanya pada…",
+        o:["C — hukuman selepas","B — menyuruh murid berubah","A — persekitaran dan pencetus"], a:2,
+        why:"Mengubah pencetus mencegah tingkah laku berulang."}
+     ]},
+    {id:"s2a3", n:"Aktiviti 3", title:"Reka 15 minit pengajaran", min:15,
+     task:"Berpasangan. Satu objektif: induksi, model, latihan berpandu, semakan. Tanda tiga titik adaptasi.",
+     quiz:[
+       {q:"Urutan paling munasabah dalam 15 minit?",
+        o:["Latihan bebas, induksi, model","Induksi, model, latihan berpandu, semakan","Model, ujian, induksi"], a:1,
+        why:"I Do, We Do, You Do memerlukan model sebelum latihan bebas."}
+     ]},
+    {id:"s2a4", n:"Aktiviti 4", title:"Bina rubrik tiga aras", min:12,
+     task:"Tiga kriteria, tiga aras. Aras cemerlang mesti mungkin dicapai oleh murid yang perlukan sokongan.",
+     quiz:[
+       {q:"Rubrik terbaik dikongsi dengan murid…",
+        o:["Selepas markah keluar","Sebelum tugasan bermula","Tidak perlu dikongsi"], a:1,
+        why:"Kriteria awal menjadikan penilaian telus dan boleh diajar."}
+     ]},
+    {id:"s2a4b", n:"Aktiviti 5", title:"Pitch dan peer review", min:10,
+     task:"Bentang 90 saat: satu perubahan minggu depan. Kumpulan lain beri satu soalan, bukan pujian.",
+     quiz:[
+       {q:"Soalan peer review yang paling berguna?",
+        o:["“Bagus, tiada komen”","“Bagaimana anda tahu ia berkesan?”","“Siapa yang salah?”"], a:1,
+        why:"Soalan bukti menguji andaian dan merancang semakan."}
+     ]}
+  ]
+};
+
+function render(slotKey){
+  const host = document.getElementById(slotKey);
+  host.innerHTML = DATA[slotKey].map(a => `
+    <section class="card" id="${a.id}">
+      <div class="num">${a.n} · ${a.min} minit</div>
+      <h2>${a.title}</h2>
+      <p class="task">${a.task}</p>
+      <div class="row">
+        <span class="timer" data-min="${a.min}">${String(a.min).padStart(2,'0')}:00</span>
+        <button data-start="${a.id}">Mula</button>
+        <button class="ghost" data-reset="${a.id}">Set semula</button>
+      </div>
+      <div class="quizbox" data-quiz="${a.id}"></div>
+      <p class="note">Jawapan anda tidak dihantar ke mana-mana. Tulis nota pada kertas atau kumpulan kursus.</p>
+      <textarea placeholder="Nota jawapan kumpulan anda…"></textarea>
+    </section>`).join('');
+
+  host.querySelectorAll('.quizbox').forEach(box => {
+    const a = DATA[slotKey].find(x => x.id === box.dataset.quiz);
+    box.innerHTML = a.quiz.map((q, qi) => `
+      <div class="q">${q.q}</div>
+      ${q.o.map((opt, oi) => `<button class="opt" data-a="${oi}" data-correct="${q.a}" data-why="${encodeURIComponent(q.why)}">${opt}</button>`).join('')}
+    `).join('');
+  });
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.a !== undefined){
+    const correct = Number(t.dataset.a) === Number(t.dataset.correct);
+    t.classList.add(correct ? 'good' : 'bad');
+    const why = decodeURIComponent(t.dataset.why);
+    let p = t.parentElement.querySelector('.why');
+    if (!p){ p = document.createElement('p'); p.className='note why'; t.parentElement.appendChild(p); }
+    p.textContent = (correct ? 'Betul. ' : 'Belum tepat. ') + why;
+  }
+  if (t.dataset.start){
+    const card = document.getElementById(t.dataset.start);
+    const el = card.querySelector('.timer');
+    if (el.dataset.iv) clearInterval(Number(el.dataset.iv));
+    let left = Number(el.dataset.min) * 60;
+    el.dataset.iv = setInterval(() => {
+      left--;
+      if (left <= 0){ clearInterval(Number(el.dataset.iv)); el.textContent = 'TAMAT'; return; }
+      el.textContent = String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0');
+    }, 1000);
+  }
+  if (t.dataset.reset){
+    const card = document.getElementById(t.dataset.reset);
+    const el = card.querySelector('.timer');
+    clearInterval(Number(el.dataset.iv));
+    el.textContent = String(Number(el.dataset.min)).padStart(2,'0') + ':00';
+  }
+});
+
+render('slot1'); render('slot2');
+</script>
+</body>
+</html>
